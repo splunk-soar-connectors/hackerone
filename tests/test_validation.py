@@ -15,6 +15,7 @@ import unittest
 from unittest.mock import Mock
 
 import phantom.app as phantom
+
 from hackerone_connector import HackerOneConnector
 from hackerone_validation import validate_report_id
 

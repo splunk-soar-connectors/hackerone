@@ -3,17 +3,18 @@
 #
 # Licensed under Apache 2.0 (https://www.apache.org/licenses/LICENSE-2.0.txt)
 #
-import phantom.app as phantom
-from phantom.action_result import ActionResult
-from phantom.base_connector import BaseConnector
-from hackerone_consts import *
 import datetime
-import requests
 import json
 import os
 import re
 from urllib.parse import quote, urlsplit
 
+import phantom.app as phantom
+import requests
+from phantom.action_result import ActionResult
+from phantom.base_connector import BaseConnector
+
+from hackerone_consts import *
 from hackerone_validation import validate_report_id
 
 
@@ -21,7 +22,7 @@ class HackerOneConnector(BaseConnector):
     is_polling_action = False
 
     def __init__(self):
-        super(HackerOneConnector, self).__init__()
+        super().__init__()
         return
 
     def __print(self, object):
@@ -32,7 +33,7 @@ class HackerOneConnector(BaseConnector):
             pass
 
         if self.is_polling_action:
-            self.debug_print("HackerOne {}".format(message))
+            self.debug_print(f"HackerOne {message}")
         else:
             self.save_progress(message)
 
@@ -99,9 +100,9 @@ class HackerOneConnector(BaseConnector):
 
         try:
             if error_code in ERR_CODE_MSG:
-                error_text = "Error Message: {0}".format(error_msg)
+                error_text = f"Error Message: {error_msg}"
             else:
-                error_text = "Error Code: {0}. Error Message: {1}".format(error_code, error_msg)
+                error_text = f"Error Code: {error_code}. Error Message: {error_msg}"
         except:
             self.debug_print("Error occurred while parsing error message")
             error_text = PARSE_ERR_MSG
@@ -140,7 +141,7 @@ class HackerOneConnector(BaseConnector):
             return False
 
     def _get_phantom_data(self, endpoint):
-        self.__print("Start: _get_phantom_data(): {0}".format(datetime.datetime.now()))
+        self.__print(f"Start: _get_phantom_data(): {datetime.datetime.now()}")
         try:
             self.__print(endpoint)
             response = requests.get(
@@ -152,28 +153,26 @@ class HackerOneConnector(BaseConnector):
                 content = json.loads(response.text)
             except Exception as e:
                 self.__print(
-                    "Error parsing JSON Object: {}".format(
-                        self._get_error_message_from_exception(e)
-                    )
+                    f"Error parsing JSON Object: {self._get_error_message_from_exception(e)}"
                 )
                 return None
             code = response.status_code
             if code == 200:
-                self.__print("Finish: _get_phantom_data(): {0}".format(datetime.datetime.now()))
+                self.__print(f"Finish: _get_phantom_data(): {datetime.datetime.now()}")
                 return content
             else:
                 self.__print(code)
                 self.__print(content)
-                self.__print("Finish: _get_phantom_data(): {0}".format(datetime.datetime.now()))
+                self.__print(f"Finish: _get_phantom_data(): {datetime.datetime.now()}")
                 return None
         except Exception as e:
             err = self._get_error_message_from_exception(e)
             self.__print(err)
-            self.__print("Finish: _get_phantom_data(): {0}".format(datetime.datetime.now()))
+            self.__print(f"Finish: _get_phantom_data(): {datetime.datetime.now()}")
             return None
 
     def _post_phantom_data(self, url, dictionary):
-        self.__print("Start: _post_phantom_data(): {0}".format(datetime.datetime.now()))
+        self.__print(f"Start: _post_phantom_data(): {datetime.datetime.now()}")
         try:
             self.__print(url)
             response = requests.post(
@@ -186,19 +185,17 @@ class HackerOneConnector(BaseConnector):
                 content = json.loads(response.text)
             except Exception as e:
                 self.__print(
-                    "Error parsing JSON Object: {}".format(
-                        self._get_error_message_from_exception(e)
-                    )
+                    f"Error parsing JSON Object: {self._get_error_message_from_exception(e)}"
                 )
                 return None
             code = response.status_code
             if code >= 200 and code < 300:
-                self.__print("Finish: _post_phantom_data(): {0}".format(datetime.datetime.now()))
+                self.__print(f"Finish: _post_phantom_data(): {datetime.datetime.now()}")
                 return code
             else:
                 self.__print(code)
                 self.__print(content)
-                self.__print("Finish: _post_phantom_data(): {0}".format(datetime.datetime.now()))
+                self.__print(f"Finish: _post_phantom_data(): {datetime.datetime.now()}")
                 return None
         except Exception as e:
             err = self._get_error_message_from_exception(e)
@@ -206,7 +203,7 @@ class HackerOneConnector(BaseConnector):
             return None
 
     def _delete_phantom_data(self, url):
-        self.__print("Start: _delete_phantom_data(): {0}".format(datetime.datetime.now()))
+        self.__print(f"Start: _delete_phantom_data(): {datetime.datetime.now()}")
         try:
             self.__print(url)
             response = requests.delete(
@@ -218,19 +215,17 @@ class HackerOneConnector(BaseConnector):
                 content = json.loads(response.text)
             except Exception as e:
                 self.__print(
-                    "Error parsing JSON Object: {}".format(
-                        self._get_error_message_from_exception(e)
-                    )
+                    f"Error parsing JSON Object: {self._get_error_message_from_exception(e)}"
                 )
                 return None
             code = response.status_code
             if code >= 200 and code < 300:
-                self.__print("Finish: _delete_phantom_data(): {0}".format(datetime.datetime.now()))
+                self.__print(f"Finish: _delete_phantom_data(): {datetime.datetime.now()}")
                 return code
             else:
                 self.__print(code)
                 self.__print(content)
-                self.__print("Finish: _delete_phantom_data(): {0}".format(datetime.datetime.now()))
+                self.__print(f"Finish: _delete_phantom_data(): {datetime.datetime.now()}")
                 return None
         except Exception as e:
             err = self._get_error_message_from_exception(e)
@@ -238,9 +233,9 @@ class HackerOneConnector(BaseConnector):
             return None
 
     def _get_rest_data(self, url, url_params):
-        self.debug_print("Start: _get_rest_data(): {0}".format(datetime.datetime.now()))
+        self.debug_print(f"Start: _get_rest_data(): {datetime.datetime.now()}")
         try:
-            self.__print("Connecting to endpoint '{}'".format(url))
+            self.__print(f"Connecting to endpoint '{url}'")
             u, p = self._get_auth()
             if url_params:
                 response = requests.get(
@@ -261,9 +256,7 @@ class HackerOneConnector(BaseConnector):
                 content = json.loads(response.text)
             except Exception as e:
                 self.__print(
-                    "Error parsing JSON Object: {}".format(
-                        self._get_error_message_from_exception(e)
-                    )
+                    f"Error parsing JSON Object: {self._get_error_message_from_exception(e)}"
                 )
                 return None, None
             code = response.status_code
@@ -282,7 +275,7 @@ class HackerOneConnector(BaseConnector):
             return None, None
 
     def _put_rest_data(self, url, dictionary):
-        self.__print("Start: _put_rest_data(): {0}".format(datetime.datetime.now()))
+        self.__print(f"Start: _put_rest_data(): {datetime.datetime.now()}")
         try:
             self.__print(url)
             u, p = self._get_auth()
@@ -296,12 +289,12 @@ class HackerOneConnector(BaseConnector):
             content = response.text
             code = response.status_code
             if code >= 200 and code < 300:
-                self.__print("Finish: _put_rest_data(): {0}".format(datetime.datetime.now()))
+                self.__print(f"Finish: _put_rest_data(): {datetime.datetime.now()}")
                 return code
             else:
                 self.__print(code)
                 self.__print(content)
-                self.__print("Finish: _put_rest_data(): {0}".format(datetime.datetime.now()))
+                self.__print(f"Finish: _put_rest_data(): {datetime.datetime.now()}")
                 return None
         except Exception as e:
             err = self._get_error_message_from_exception(e)
@@ -309,7 +302,7 @@ class HackerOneConnector(BaseConnector):
             return None
 
     def _post_rest_data(self, url, dictionary):
-        self.__print("Start: _post_rest_data(): {0}".format(datetime.datetime.now()))
+        self.__print(f"Start: _post_rest_data(): {datetime.datetime.now()}")
         try:
             self.__print(url)
             u, p = self._get_auth()
@@ -323,12 +316,12 @@ class HackerOneConnector(BaseConnector):
             content = response.text
             code = response.status_code
             if code >= 200 and code < 300:
-                self.__print("Finish: _post_rest_data(): {0}".format(datetime.datetime.now()))
+                self.__print(f"Finish: _post_rest_data(): {datetime.datetime.now()}")
                 return code
             else:
                 self.__print(code)
                 self.__print(content)
-                self.__print("Finish: _post_rest_data(): {0}".format(datetime.datetime.now()))
+                self.__print(f"Finish: _post_rest_data(): {datetime.datetime.now()}")
                 return None
         except Exception as e:
             err = self._get_error_message_from_exception(e)
@@ -426,7 +419,7 @@ class HackerOneConnector(BaseConnector):
     def _uppercase(self, string):
         output = ""
         for value in string.split(" "):
-            output = "{0}{1}".format(output, value[:1].upper())
+            output = f"{output}{value[:1].upper()}"
         return output
 
     def _parse_list(self, string):
@@ -648,7 +641,7 @@ class HackerOneConnector(BaseConnector):
                 artifact = {}
                 artifact["label"] = "extracted url"
                 artifact["name"] = "extracted url"
-                artifact["source_data_identifier"] = "Hacker1 url - {0}".format(url[:60])
+                artifact["source_data_identifier"] = f"Hacker1 url - {url[:60]}"
                 artifact["severity"] = "medium"
                 cef = {}
                 cef["requestURL"] = url
@@ -713,7 +706,7 @@ class HackerOneConnector(BaseConnector):
         add_comments = config.get("full_comments", False)
         reports = self._get_filtered_reports(program, state, assignment, add_comments, date)
         if reports is not None:
-            self.save_progress("{0} reports were returned".format(len(reports)))
+            self.save_progress(f"{len(reports)} reports were returned")
             for report in reports:
                 existing_container = None
                 container_name = "H1 {0}: {1}".format(
@@ -778,14 +771,14 @@ class HackerOneConnector(BaseConnector):
                     container["artifacts"] = artifacts
                     self.save_container(container)
                 else:
-                    endpoint = "{0}/rest/container/{1}/artifacts?page_size=0".format(
-                        login_url, existing_container
+                    endpoint = (
+                        f"{login_url}/rest/container/{existing_container}/artifacts?page_size=0"
                     )
                     container_artifacts = self._get_phantom_data(endpoint)["data"]
                     duplicates = {}
                     updated_report = False
                     for container_artifact in container_artifacts:
-                        if "report" == container_artifact["label"]:
+                        if container_artifact["label"] == "report":
                             endpoint = "{0}rest/artifact/{1}".format(
                                 login_url, container_artifact["id"]
                             )
@@ -795,7 +788,7 @@ class HackerOneConnector(BaseConnector):
                             duplicates[container_artifact["name"]] = container_artifact["id"]
                     added_report = False
                     for artifact in artifacts:
-                        if "report" == artifact["label"]:
+                        if artifact["label"] == "report":
                             if not added_report:
                                 artifact["cef"]["updated"] = updated_report
                                 artifact["container_id"] = existing_container
@@ -854,6 +847,7 @@ class HackerOneConnector(BaseConnector):
 
 if __name__ == "__main__":
     import sys
+
     import pudb
 
     pudb.set_trace()

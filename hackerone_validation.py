@@ -13,7 +13,6 @@
 # limitations under the License.
 import re
 
-
 HACKERONE_REPORT_ID_PATTERN = re.compile(r"[1-9][0-9]*\Z")
 
 

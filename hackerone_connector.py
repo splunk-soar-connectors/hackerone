@@ -101,9 +101,7 @@ class HackerOneConnector(BaseConnector):
             if error_code in ERR_CODE_MSG:
                 error_text = "Error Message: {0}".format(error_msg)
             else:
-                error_text = "Error Code: {0}. Error Message: {1}".format(
-                    error_code, error_msg
-                )
+                error_text = "Error Code: {0}. Error Message: {1}".format(error_code, error_msg)
         except:
             self.debug_print("Error occurred while parsing error message")
             error_text = PARSE_ERR_MSG
@@ -161,23 +159,17 @@ class HackerOneConnector(BaseConnector):
                 return None
             code = response.status_code
             if code == 200:
-                self.__print(
-                    "Finish: _get_phantom_data(): {0}".format(datetime.datetime.now())
-                )
+                self.__print("Finish: _get_phantom_data(): {0}".format(datetime.datetime.now()))
                 return content
             else:
                 self.__print(code)
                 self.__print(content)
-                self.__print(
-                    "Finish: _get_phantom_data(): {0}".format(datetime.datetime.now())
-                )
+                self.__print("Finish: _get_phantom_data(): {0}".format(datetime.datetime.now()))
                 return None
         except Exception as e:
             err = self._get_error_message_from_exception(e)
             self.__print(err)
-            self.__print(
-                "Finish: _get_phantom_data(): {0}".format(datetime.datetime.now())
-            )
+            self.__print("Finish: _get_phantom_data(): {0}".format(datetime.datetime.now()))
             return None
 
     def _post_phantom_data(self, url, dictionary):
@@ -201,16 +193,12 @@ class HackerOneConnector(BaseConnector):
                 return None
             code = response.status_code
             if code >= 200 and code < 300:
-                self.__print(
-                    "Finish: _post_phantom_data(): {0}".format(datetime.datetime.now())
-                )
+                self.__print("Finish: _post_phantom_data(): {0}".format(datetime.datetime.now()))
                 return code
             else:
                 self.__print(code)
                 self.__print(content)
-                self.__print(
-                    "Finish: _post_phantom_data(): {0}".format(datetime.datetime.now())
-                )
+                self.__print("Finish: _post_phantom_data(): {0}".format(datetime.datetime.now()))
                 return None
         except Exception as e:
             err = self._get_error_message_from_exception(e)
@@ -218,9 +206,7 @@ class HackerOneConnector(BaseConnector):
             return None
 
     def _delete_phantom_data(self, url):
-        self.__print(
-            "Start: _delete_phantom_data(): {0}".format(datetime.datetime.now())
-        )
+        self.__print("Start: _delete_phantom_data(): {0}".format(datetime.datetime.now()))
         try:
             self.__print(url)
             response = requests.delete(
@@ -239,20 +225,12 @@ class HackerOneConnector(BaseConnector):
                 return None
             code = response.status_code
             if code >= 200 and code < 300:
-                self.__print(
-                    "Finish: _delete_phantom_data(): {0}".format(
-                        datetime.datetime.now()
-                    )
-                )
+                self.__print("Finish: _delete_phantom_data(): {0}".format(datetime.datetime.now()))
                 return code
             else:
                 self.__print(code)
                 self.__print(content)
-                self.__print(
-                    "Finish: _delete_phantom_data(): {0}".format(
-                        datetime.datetime.now()
-                    )
-                )
+                self.__print("Finish: _delete_phantom_data(): {0}".format(datetime.datetime.now()))
                 return None
         except Exception as e:
             err = self._get_error_message_from_exception(e)
@@ -318,16 +296,12 @@ class HackerOneConnector(BaseConnector):
             content = response.text
             code = response.status_code
             if code >= 200 and code < 300:
-                self.__print(
-                    "Finish: _put_rest_data(): {0}".format(datetime.datetime.now())
-                )
+                self.__print("Finish: _put_rest_data(): {0}".format(datetime.datetime.now()))
                 return code
             else:
                 self.__print(code)
                 self.__print(content)
-                self.__print(
-                    "Finish: _put_rest_data(): {0}".format(datetime.datetime.now())
-                )
+                self.__print("Finish: _put_rest_data(): {0}".format(datetime.datetime.now()))
                 return None
         except Exception as e:
             err = self._get_error_message_from_exception(e)
@@ -349,16 +323,12 @@ class HackerOneConnector(BaseConnector):
             content = response.text
             code = response.status_code
             if code >= 200 and code < 300:
-                self.__print(
-                    "Finish: _post_rest_data(): {0}".format(datetime.datetime.now())
-                )
+                self.__print("Finish: _post_rest_data(): {0}".format(datetime.datetime.now()))
                 return code
             else:
                 self.__print(code)
                 self.__print(content)
-                self.__print(
-                    "Finish: _post_rest_data(): {0}".format(datetime.datetime.now())
-                )
+                self.__print("Finish: _post_rest_data(): {0}".format(datetime.datetime.now()))
                 return None
         except Exception as e:
             err = self._get_error_message_from_exception(e)
@@ -416,9 +386,7 @@ class HackerOneConnector(BaseConnector):
                 )
             else:
                 self.__print("Failed to update tracking id.")
-                return action_result.set_status(
-                    phantom.APP_ERROR, "Failed to update tracking id"
-                )
+                return action_result.set_status(phantom.APP_ERROR, "Failed to update tracking id")
         except Exception as e:
             err = self._get_error_message_from_exception(e)
             self.__print("Exception occurred while updating tracking id")
@@ -514,9 +482,7 @@ class HackerOneConnector(BaseConnector):
         self.__print("_parse_report()")
         core_report = {}
         report_template = None
-        __location__ = os.path.realpath(
-            os.path.join(os.getcwd(), os.path.dirname(__file__))
-        )
+        __location__ = os.path.realpath(os.path.join(os.getcwd(), os.path.dirname(__file__)))
         with open(
             os.path.join(__location__, "files", "hackerone_report_template.json")
         ) as json_file:
@@ -530,9 +496,7 @@ class HackerOneConnector(BaseConnector):
         self.__print("_get_complete_report()")
         report_id = validate_report_id(report_id)
         report, links = self._get_rest_data(
-            "https://api.hackerone.com/v1/reports/{0}".format(
-                quote(report_id, safe="")
-            ),
+            "https://api.hackerone.com/v1/reports/{0}".format(quote(report_id, safe="")),
             None,
         )
         report = self._parse_report(report)
@@ -567,9 +531,7 @@ class HackerOneConnector(BaseConnector):
 
             report_set = []
             self.__print("get rest data")
-            reports, links = self._get_rest_data(
-                "https://api.hackerone.com/v1/reports", url_params
-            )
+            reports, links = self._get_rest_data("https://api.hackerone.com/v1/reports", url_params)
             self.__print(len(reports) if reports else 0)
             self.__print("Entering paging")
             while True:
@@ -587,9 +549,7 @@ class HackerOneConnector(BaseConnector):
                 if not next_url:
                     break
                 if not self._is_hackerone_api_url(next_url):
-                    self.__print(
-                        "Rejected pagination URL outside the HackerOne API origin"
-                    )
+                    self.__print("Rejected pagination URL outside the HackerOne API origin")
                     return None
                 reports, links = self._get_rest_data(next_url, None)
                 self.__print("Next page")
@@ -606,15 +566,11 @@ class HackerOneConnector(BaseConnector):
             report = self._get_complete_report(id)
             if not report:
                 self.__print("No report found")
-                return action_result.set_status(
-                    phantom.APP_ERROR, "Failed to get report"
-                )
+                return action_result.set_status(phantom.APP_ERROR, "Failed to get report")
             action_result.add_data(report)
             self._add_report_artifact(report)
             self.__print("Successfully collected report")
-            return action_result.set_status(
-                phantom.APP_SUCCESS, "Successfully collected report"
-            )
+            return action_result.set_status(phantom.APP_SUCCESS, "Successfully collected report")
         except Exception as e:
             err = self._get_error_message_from_exception(e)
             self.__print("Failed to get report")
@@ -626,24 +582,16 @@ class HackerOneConnector(BaseConnector):
             config = self.get_config()
             program = self._handle_unicode_for_input_str(config["program_name"])
             state = self._handle_unicode_for_input_str(param.get("state_filter"))
-            assignment = self._handle_unicode_for_input_str(
-                param.get("assignment_filter")
-            )
+            assignment = self._handle_unicode_for_input_str(param.get("assignment_filter"))
             add_comments = param.get("full_comments", False)
-            reports = self._get_filtered_reports(
-                program, state, assignment, add_comments, None
-            )
+            reports = self._get_filtered_reports(program, state, assignment, add_comments, None)
             if not reports:
                 self.__print("No reports found")
-                return action_result.set_status(
-                    phantom.APP_ERROR, "Failed to get reports"
-                )
+                return action_result.set_status(phantom.APP_ERROR, "Failed to get reports")
             action_result.add_data({"reports": reports, "count": len(reports)})
             self._add_report_artifacts(reports)
             self.__print("Successfully collected reports")
-            return action_result.set_status(
-                phantom.APP_SUCCESS, "Successfully collected reports"
-            )
+            return action_result.set_status(phantom.APP_SUCCESS, "Successfully collected reports")
         except Exception as e:
             err = self._get_error_message_from_exception(e)
             self.__print("Failed to get reports")
@@ -655,9 +603,7 @@ class HackerOneConnector(BaseConnector):
             config = self.get_config()
             program = self._handle_unicode_for_input_str(config["program_name"])
             state = self._handle_unicode_for_input_str(param.get("state_filter"))
-            assignment = self._handle_unicode_for_input_str(
-                param.get("assignment_filter")
-            )
+            assignment = self._handle_unicode_for_input_str(param.get("assignment_filter"))
             add_comments = param.get("full_comments", False)
             # Integer Validation for 'range' parameter
             minutes = param.get("range")
@@ -668,23 +614,17 @@ class HackerOneConnector(BaseConnector):
             self.debug_print(
                 "There might be timezone variance. Please check for the timezone variance."
             )
-            date = (
-                datetime.datetime.now() - datetime.timedelta(minutes=minutes)
-            ).strftime("%Y-%m-%dT%H:%M:%S.%fZ")
-            reports = self._get_filtered_reports(
-                program, state, assignment, add_comments, date
+            date = (datetime.datetime.now() - datetime.timedelta(minutes=minutes)).strftime(
+                "%Y-%m-%dT%H:%M:%S.%fZ"
             )
+            reports = self._get_filtered_reports(program, state, assignment, add_comments, date)
             if not reports:
                 self.__print("No reports found")
-                return action_result.set_status(
-                    phantom.APP_ERROR, "Failed to get reports"
-                )
+                return action_result.set_status(phantom.APP_ERROR, "Failed to get reports")
             action_result.add_data({"reports": reports, "count": len(reports)})
             self._add_report_artifacts(reports)
             self.__print("Successfully collected reports")
-            return action_result.set_status(
-                phantom.APP_SUCCESS, "Successfully collected reports"
-            )
+            return action_result.set_status(phantom.APP_SUCCESS, "Successfully collected reports")
         except Exception as e:
             err = self._get_error_message_from_exception(e)
             self.__print("Failed to get reports")
@@ -696,9 +636,7 @@ class HackerOneConnector(BaseConnector):
         url_pattern = re.compile(
             r"http[s]?://(?:[a-zA-Z]|[0-9]|[$-_@.&+#]|[!*\\(\\),]|(?:%[0-9a-fA-F][0-9a-fA-F]))+"
         )
-        domain_pattern = re.compile(
-            r"^(?:https?:\/\/)?(?:[^@\n]+@)?(?:www\.)?([^:\/\n?]+)"
-        )
+        domain_pattern = re.compile(r"^(?:https?:\/\/)?(?:[^@\n]+@)?(?:www\.)?([^:\/\n?]+)")
         invalid_pattern = re.compile(r"[^a-zA-Z0-9\.\-]")
         for value in re.finditer(url_pattern, source):
             url = value.group(0)
@@ -710,9 +648,7 @@ class HackerOneConnector(BaseConnector):
                 artifact = {}
                 artifact["label"] = "extracted url"
                 artifact["name"] = "extracted url"
-                artifact["source_data_identifier"] = "Hacker1 url - {0}".format(
-                    url[:60]
-                )
+                artifact["source_data_identifier"] = "Hacker1 url - {0}".format(url[:60])
                 artifact["severity"] = "medium"
                 cef = {}
                 cef["requestURL"] = url
@@ -726,28 +662,18 @@ class HackerOneConnector(BaseConnector):
         try:
             config = self.get_config()
             url_params = {
-                "filter[program][]": self._handle_unicode_for_input_str(
-                    config["program_name"]
-                ),
+                "filter[program][]": self._handle_unicode_for_input_str(config["program_name"]),
                 "page[size]": 1,
             }
-            reports, _ = self._get_rest_data(
-                "https://api.hackerone.com/v1/reports", url_params
-            )
+            reports, _ = self._get_rest_data("https://api.hackerone.com/v1/reports", url_params)
             if reports:
-                return action_result.set_status(
-                    phantom.APP_SUCCESS, "Test connectivity passed"
-                )
+                return action_result.set_status(phantom.APP_SUCCESS, "Test connectivity passed")
             else:
-                return action_result.set_status(
-                    phantom.APP_ERROR, "Test connectivity failed"
-                )
+                return action_result.set_status(phantom.APP_ERROR, "Test connectivity failed")
         except Exception as e:
             err = self._get_error_message_from_exception(e)
             action_result.add_exception_details(err)
-            return action_result.set_status(
-                phantom.APP_ERROR, "Test connectivity failed"
-            )
+            return action_result.set_status(phantom.APP_ERROR, "Test connectivity failed")
 
     def _on_poll(self, param):
         self.__print("_on_poll()")
@@ -761,9 +687,7 @@ class HackerOneConnector(BaseConnector):
         try:
             previous_time_marker = current_state["time_marker"]
         except:
-            current_state["time_marker"] = current_time_marker.strftime(
-                "%Y-%m-%dT%H:%M:%S.%fZ"
-            )
+            current_state["time_marker"] = current_time_marker.strftime("%Y-%m-%dT%H:%M:%S.%fZ")
 
         login_url = self._get_phantom_base_url()
         config = self.get_config()
@@ -778,18 +702,16 @@ class HackerOneConnector(BaseConnector):
             self.debug_print(
                 "There might be timezone variance. Please check for the timezone variance."
             )
-            date = (
-                datetime.datetime.utcnow() - datetime.timedelta(hours=hours)
-            ).strftime("%Y-%m-%dT%H:%M:%S.%fZ")
+            date = (datetime.datetime.utcnow() - datetime.timedelta(hours=hours)).strftime(
+                "%Y-%m-%dT%H:%M:%S.%fZ"
+            )
         else:
             date = previous_time_marker
         program = config["program_name"]
         state = config.get("state_filter")
         assignment = config.get("assignment_filter")
         add_comments = config.get("full_comments", False)
-        reports = self._get_filtered_reports(
-            program, state, assignment, add_comments, date
-        )
+        reports = self._get_filtered_reports(program, state, assignment, add_comments, date)
         if reports is not None:
             self.save_progress("{0} reports were returned".format(len(reports)))
             for report in reports:
@@ -797,18 +719,14 @@ class HackerOneConnector(BaseConnector):
                 container_name = "H1 {0}: {1}".format(
                     report["id"], re.sub(r"[^\x00-\x7f]", r"", report["title"])
                 )
-                endpoint = (
-                    '{0}/rest/container?_filter_name__startswith="H1 {1}"'.format(
-                        login_url, report["id"]
-                    )
+                endpoint = '{0}/rest/container?_filter_name__startswith="H1 {1}"'.format(
+                    login_url, report["id"]
                 )
                 containers = self._get_phantom_data(endpoint)
                 if containers["count"] > 0:
                     existing_container = containers["data"][0]["id"]
                 container = {}
-                container["source_data_identifier"] = "HackerOne Report - {0}".format(
-                    report["id"]
-                )
+                container["source_data_identifier"] = "HackerOne Report - {0}".format(report["id"])
                 container["name"] = container_name
                 artifacts = []
                 artifact = {}
@@ -851,9 +769,7 @@ class HackerOneConnector(BaseConnector):
                 except:
                     pass
                 try:
-                    url_artifacts = self._extract_urls(
-                        report["vulnerability_information"]
-                    )
+                    url_artifacts = self._extract_urls(report["vulnerability_information"])
                     for artifact in url_artifacts:
                         artifacts.append(artifact)
                 except:
@@ -876,9 +792,7 @@ class HackerOneConnector(BaseConnector):
                             self._delete_phantom_data(endpoint)
                             updated_report = True
                         else:
-                            duplicates[container_artifact["name"]] = container_artifact[
-                                "id"
-                            ]
+                            duplicates[container_artifact["name"]] = container_artifact["id"]
                     added_report = False
                     for artifact in artifacts:
                         if "report" == artifact["label"]:
@@ -886,8 +800,8 @@ class HackerOneConnector(BaseConnector):
                                 artifact["cef"]["updated"] = updated_report
                                 artifact["container_id"] = existing_container
                                 artifact["run_automation"] = True
-                                artifact["source_data_identifier"] = (
-                                    "{0}-HackerOne-Report".format(report["id"])
+                                artifact["source_data_identifier"] = "{0}-HackerOne-Report".format(
+                                    report["id"]
                                 )
                                 status, message, artid = self.save_artifact(artifact)
                                 self.__print(status)
@@ -899,13 +813,9 @@ class HackerOneConnector(BaseConnector):
                             self.save_artifact(artifact)
                 self.__print("Successfully stored report container")
 
-            current_state["time_marker"] = current_time_marker.strftime(
-                "%Y-%m-%dT%H:%M:%S.%fZ"
-            )
+            current_state["time_marker"] = current_time_marker.strftime("%Y-%m-%dT%H:%M:%S.%fZ")
             self.save_state(current_state)
-            return self.set_status(
-                phantom.APP_SUCCESS, "Successfully stored report data"
-            )
+            return self.set_status(phantom.APP_SUCCESS, "Successfully stored report data")
         else:
             self.__print("Failed to connect to HackerOne")
             self.save_progress("Failed to connect to HackerOne")

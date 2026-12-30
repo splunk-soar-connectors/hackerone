@@ -14,7 +14,7 @@ import requests
 from phantom.action_result import ActionResult
 from phantom.base_connector import BaseConnector
 
-from hackerone_consts import *
+import hackerone_consts as consts
 from hackerone_validation import validate_report_id
 
 
@@ -42,18 +42,18 @@ class HackerOneConnector(BaseConnector):
             try:
                 if not float(parameter).is_integer():
                     return action_result.set_status(
-                        phantom.APP_ERROR, INT_VALIDATION_ERR_MSG.format(key)
+                        phantom.APP_ERROR, consts.INT_VALIDATION_ERR_MSG.format(key)
                     ), None
 
                 parameter = int(parameter)
             except:
                 return action_result.set_status(
-                    phantom.APP_ERROR, INT_VALIDATION_ERR_MSG.format(key)
+                    phantom.APP_ERROR, consts.INT_VALIDATION_ERR_MSG.format(key)
                 ), None
 
             if parameter < 0:
                 return action_result.set_status(
-                    phantom.APP_ERROR, NEG_INT_VALIDATION_ERR_MSG.format(key)
+                    phantom.APP_ERROR, consts.NEG_INT_VALIDATION_ERR_MSG.format(key)
                 ), None
 
         return phantom.APP_SUCCESS, parameter
@@ -82,30 +82,30 @@ class HackerOneConnector(BaseConnector):
                     error_code = e.args[0]
                     error_msg = e.args[1]
                 elif len(e.args) == 1:
-                    error_code = ERR_CODE_MSG
+                    error_code = consts.ERR_CODE_MSG
                     error_msg = e.args[0]
             else:
-                error_code = ERR_CODE_MSG
-                error_msg = ERR_MSG_UNAVAILABLE
+                error_code = consts.ERR_CODE_MSG
+                error_msg = consts.ERR_MSG_UNAVAILABLE
         except:
-            error_code = ERR_CODE_MSG
-            error_msg = ERR_MSG_UNAVAILABLE
+            error_code = consts.ERR_CODE_MSG
+            error_msg = consts.ERR_MSG_UNAVAILABLE
 
         try:
             error_msg = self._handle_unicode_for_input_str(error_msg)
         except TypeError:
-            error_msg = TYPE_ERR_MSG
+            error_msg = consts.TYPE_ERR_MSG
         except:
-            error_msg = ERR_MSG_UNAVAILABLE
+            error_msg = consts.ERR_MSG_UNAVAILABLE
 
         try:
-            if error_code in ERR_CODE_MSG:
+            if error_code in consts.ERR_CODE_MSG:
                 error_text = f"Error Message: {error_msg}"
             else:
                 error_text = f"Error Code: {error_code}. Error Message: {error_msg}"
         except:
             self.debug_print("Error occurred while parsing error message")
-            error_text = PARSE_ERR_MSG
+            error_text = consts.PARSE_ERR_MSG
 
         return error_text
 
@@ -600,7 +600,7 @@ class HackerOneConnector(BaseConnector):
             add_comments = param.get("full_comments", False)
             # Integer Validation for 'range' parameter
             minutes = param.get("range")
-            ret_val, minutes = self._validate_integer(action_result, minutes, RANGE_KEY)
+            ret_val, minutes = self._validate_integer(action_result, minutes, consts.RANGE_KEY)
             if phantom.is_fail(ret_val):
                 return action_result.get_status()
 
@@ -686,7 +686,7 @@ class HackerOneConnector(BaseConnector):
         config = self.get_config()
         # Integer Validation for 'container_count' parameter
         hours = param.get("container_count")
-        ret_val, hours = self._validate_integer(self, hours, CONTAINER_COUNT_KEY)
+        ret_val, hours = self._validate_integer(self, hours, consts.CONTAINER_COUNT_KEY)
         if phantom.is_fail(ret_val):
             return self.get_status()
 
@@ -820,26 +820,26 @@ class HackerOneConnector(BaseConnector):
         action = self.get_action_identifier()
         ret_val = phantom.APP_SUCCESS
 
-        if action == ACTION_ID_GET_ALL:
+        if action == consts.ACTION_ID_GET_ALL:
             ret_val = self._get_reports(param, action_result)
 
-        if action == ACTION_ID_GET_UPDATED:
+        if action == consts.ACTION_ID_GET_UPDATED:
             ret_val = self._get_updated_reports(param, action_result)
 
-        elif action == ACTION_ID_GET_ONE:
+        elif action == consts.ACTION_ID_GET_ONE:
             ret_val = self._get_report(param, action_result)
 
-        elif action == ACTION_ID_UPDATE:
+        elif action == consts.ACTION_ID_UPDATE:
             ret_val = self._update_tracking_id(param, action_result)
 
-        elif action == ACTION_ID_UNASSIGN:
+        elif action == consts.ACTION_ID_UNASSIGN:
             ret_val = self._unassign_report(param, action_result)
 
-        elif action == ACTION_ID_ON_POLL:
+        elif action == consts.ACTION_ID_ON_POLL:
             self.is_polling_action = True
             ret_val = self._on_poll(param)
 
-        elif action == ACTION_ID_TEST:
+        elif action == consts.ACTION_ID_TEST:
             ret_val = self._test(action_result, param)
 
         return ret_val

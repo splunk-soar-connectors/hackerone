@@ -333,7 +333,7 @@ class HackerOneConnector(BaseConnector):
         artifact = {}
         artifact["container_id"] = self.get_container_id()
         artifact["label"] = "Report"
-        artifact["name"] = "HackerOne Report - {0}".format(report["id"])
+        artifact["name"] = "HackerOne Report - {}".format(report["id"])
         artifact["source_data_identifier"] = report["id"]
         artifact["severity"] = "medium"
         artifact["cef"] = report
@@ -347,10 +347,8 @@ class HackerOneConnector(BaseConnector):
             artifact = {}
             artifact["container_id"] = self.get_container_id()
             artifact["label"] = "Report"
-            artifact["name"] = "HackerOne Report - {0}".format(cef["id"])
-            artifact["source_data_identifier"] = "{0}-{1}".format(
-                cef["id"], self.get_container_id()
-            )
+            artifact["name"] = "HackerOne Report - {}".format(cef["id"])
+            artifact["source_data_identifier"] = "{}-{}".format(cef["id"], self.get_container_id())
             artifact["severity"] = "medium"
             artifact["cef"] = cef
             artifacts.append(artifact)
@@ -369,7 +367,7 @@ class HackerOneConnector(BaseConnector):
                     "attributes": {"reference": tracking_id},
                 }
             }
-            url = "https://api.hackerone.com/v1/reports/{0}/issue_tracker_reference_id".format(
+            url = "https://api.hackerone.com/v1/reports/{}/issue_tracker_reference_id".format(
                 quote(report_id, safe="")
             )
             if self._post_rest_data(url, data):
@@ -395,7 +393,7 @@ class HackerOneConnector(BaseConnector):
                 self._handle_unicode_for_input_str(param.get("report_id"))
             )
             data = {"data": {"type": "nobody"}}
-            url = "https://api.hackerone.com/v1/reports/{0}/assignee".format(
+            url = "https://api.hackerone.com/v1/reports/{}/assignee".format(
                 quote(report_id, safe="")
             )
             if self._put_rest_data(url, data):
@@ -457,7 +455,7 @@ class HackerOneConnector(BaseConnector):
     def _get_cvf(self, core_report):
         try:
             core_report["severity_cvf"] = (
-                "CVSS:3.0/AV:{0}/AC:{1}/PR:{2}/UI:{3}/S:{4}/C:{5}/I:{6}/A:{7}".format(
+                "CVSS:3.0/AV:{}/AC:{}/PR:{}/UI:{}/S:{}/C:{}/I:{}/A:{}".format(
                     self._uppercase(core_report["severity_attack_vector"]),
                     self._uppercase(core_report["severity_attack_complexity"]),
                     self._uppercase(core_report["severity_privileges_required"]),
@@ -489,7 +487,7 @@ class HackerOneConnector(BaseConnector):
         self.__print("_get_complete_report()")
         report_id = validate_report_id(report_id)
         report, links = self._get_rest_data(
-            "https://api.hackerone.com/v1/reports/{0}".format(quote(report_id, safe="")),
+            "https://api.hackerone.com/v1/reports/{}".format(quote(report_id, safe="")),
             None,
         )
         report = self._parse_report(report)
@@ -709,23 +707,23 @@ class HackerOneConnector(BaseConnector):
             self.save_progress(f"{len(reports)} reports were returned")
             for report in reports:
                 existing_container = None
-                container_name = "H1 {0}: {1}".format(
+                container_name = "H1 {}: {}".format(
                     report["id"], re.sub(r"[^\x00-\x7f]", r"", report["title"])
                 )
-                endpoint = '{0}/rest/container?_filter_name__startswith="H1 {1}"'.format(
+                endpoint = '{}/rest/container?_filter_name__startswith="H1 {}"'.format(
                     login_url, report["id"]
                 )
                 containers = self._get_phantom_data(endpoint)
                 if containers["count"] > 0:
                     existing_container = containers["data"][0]["id"]
                 container = {}
-                container["source_data_identifier"] = "HackerOne Report - {0}".format(report["id"])
+                container["source_data_identifier"] = "HackerOne Report - {}".format(report["id"])
                 container["name"] = container_name
                 artifacts = []
                 artifact = {}
                 artifact["label"] = "report"
-                artifact["name"] = "HackerOne Report - {0}".format(report["id"])
-                artifact["source_data_identifier"] = "{0}-{1}".format(
+                artifact["name"] = "HackerOne Report - {}".format(report["id"])
+                artifact["source_data_identifier"] = "{}-{}".format(
                     report["id"], self.get_container_id()
                 )
                 artifact["severity"] = "medium"
@@ -735,9 +733,9 @@ class HackerOneConnector(BaseConnector):
                     for comment in report["comments"]:
                         artifact = {}
                         artifact["label"] = "report comment"
-                        artifact["name"] = "Comment - {0}".format(comment["id"])
+                        artifact["name"] = "Comment - {}".format(comment["id"])
                         artifact["source_data_identifier"] = (
-                            "HackerOne report - {0}: Comment - {1}".format(
+                            "HackerOne report - {}: Comment - {}".format(
                                 report["id"], comment["id"]
                             )
                         )
@@ -750,9 +748,9 @@ class HackerOneConnector(BaseConnector):
                     for attachment in report["attachments"]:
                         artifact = {}
                         artifact["label"] = "report attachment"
-                        artifact["name"] = "Attachment - {0}".format(attachment["id"])
+                        artifact["name"] = "Attachment - {}".format(attachment["id"])
                         artifact["source_data_identifier"] = (
-                            "HackerOne report - {0}: Attachment - {1}".format(
+                            "HackerOne report - {}: Attachment - {}".format(
                                 report["id"], attachment["id"]
                             )
                         )
@@ -779,7 +777,7 @@ class HackerOneConnector(BaseConnector):
                     updated_report = False
                     for container_artifact in container_artifacts:
                         if container_artifact["label"] == "report":
-                            endpoint = "{0}rest/artifact/{1}".format(
+                            endpoint = "{}rest/artifact/{}".format(
                                 login_url, container_artifact["id"]
                             )
                             self._delete_phantom_data(endpoint)
@@ -793,7 +791,7 @@ class HackerOneConnector(BaseConnector):
                                 artifact["cef"]["updated"] = updated_report
                                 artifact["container_id"] = existing_container
                                 artifact["run_automation"] = True
-                                artifact["source_data_identifier"] = "{0}-HackerOne-Report".format(
+                                artifact["source_data_identifier"] = "{}-HackerOne-Report".format(
                                     report["id"]
                                 )
                                 status, message, artid = self.save_artifact(artifact)

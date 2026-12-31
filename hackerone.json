@@ -11,8 +11,11 @@
     "product_vendor": "HackerOne",
     "product_name": "HackerOne",
     "product_version_regex": ".*",
-    "python_version": "3",
-    "min_phantom_version": "4.9.39220",
+    "python_version": "3.9, 3.13",
+    "pip313_dependencies": {
+        "wheel": []
+    },
+    "min_phantom_version": "7.0.0",
     "logo": "logo_hackerone.svg",
     "logo_dark": "logo_hackerone_dark.svg",
     "license": "Copyright (c) 2020-2026 Splunk Inc.",

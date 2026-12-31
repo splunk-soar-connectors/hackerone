@@ -1,7 +1,7 @@
 # HackerOne
 
 Publisher: Splunk Community <br>
-Connector Version: 3.0.1 <br>
+Connector Version: 3.1.0 <br>
 Product Vendor: HackerOne <br>
 Product Name: HackerOne <br>
 Minimum Product Version: 7.0.0

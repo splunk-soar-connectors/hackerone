@@ -435,15 +435,13 @@ class HackerOneConnector(BaseConnector):
                     pass
             elif isinstance(template[key], list):
                 list_content = []
-                i = 0
-                for list_entry in report[key]:
+                for i, _ in enumerate(report[key]):
                     try:
                         entry = {}
                         self._get_leaves(template[key][1], report[key][i], entry)
                         list_content.append(entry)
                     except:
                         pass
-                    i += 1
                 output[template[key][0]] = list_content
             else:
                 try:

@@ -29,7 +29,7 @@ class HackerOneConnector(BaseConnector):
         message = "Failed to cast message to string"
         try:
             message = str(object)
-        except:
+        except BaseException:
             pass
 
         if self.is_polling_action:
@@ -46,7 +46,7 @@ class HackerOneConnector(BaseConnector):
                     ), None
 
                 parameter = int(parameter)
-            except:
+            except BaseException:
                 return action_result.set_status(
                     phantom.APP_ERROR, consts.INT_VALIDATION_ERR_MSG.format(key)
                 ), None
@@ -87,7 +87,7 @@ class HackerOneConnector(BaseConnector):
             else:
                 error_code = consts.ERR_CODE_MSG
                 error_msg = consts.ERR_MSG_UNAVAILABLE
-        except:
+        except BaseException:
             error_code = consts.ERR_CODE_MSG
             error_msg = consts.ERR_MSG_UNAVAILABLE
 
@@ -95,7 +95,7 @@ class HackerOneConnector(BaseConnector):
             error_msg = self._handle_unicode_for_input_str(error_msg)
         except TypeError:
             error_msg = consts.TYPE_ERR_MSG
-        except:
+        except BaseException:
             error_msg = consts.ERR_MSG_UNAVAILABLE
 
         try:
@@ -103,7 +103,7 @@ class HackerOneConnector(BaseConnector):
                 error_text = f"Error Message: {error_msg}"
             else:
                 error_text = f"Error Code: {error_code}. Error Message: {error_msg}"
-        except:
+        except BaseException:
             self.debug_print("Error occurred while parsing error message")
             error_text = consts.PARSE_ERR_MSG
 
@@ -431,7 +431,7 @@ class HackerOneConnector(BaseConnector):
             if isinstance(template[key], dict):
                 try:
                     self._get_leaves(template[key], report[key], output)
-                except:
+                except BaseException:
                     pass
             elif isinstance(template[key], list):
                 list_content = []
@@ -440,13 +440,13 @@ class HackerOneConnector(BaseConnector):
                         entry = {}
                         self._get_leaves(template[key][1], report[key][i], entry)
                         list_content.append(entry)
-                    except:
+                    except BaseException:
                         pass
                 output[template[key][0]] = list_content
             else:
                 try:
                     output[template[key]] = report[key]
-                except:
+                except BaseException:
                     pass
         return output
 
@@ -464,7 +464,7 @@ class HackerOneConnector(BaseConnector):
                     self._uppercase(core_report["severity_availability"]),
                 )
             )
-        except:
+        except BaseException:
             pass
 
     def _parse_report(self, report):
@@ -675,7 +675,7 @@ class HackerOneConnector(BaseConnector):
         current_state = self.get_state()
         try:
             previous_time_marker = current_state["time_marker"]
-        except:
+        except BaseException:
             current_state["time_marker"] = current_time_marker.strftime("%Y-%m-%dT%H:%M:%S.%fZ")
 
         login_url = self._get_phantom_base_url()
@@ -740,7 +740,7 @@ class HackerOneConnector(BaseConnector):
                         artifact["severity"] = "medium"
                         artifact["cef"] = comment
                         artifacts.append(artifact)
-                except:
+                except BaseException:
                     pass
                 try:
                     for attachment in report["attachments"]:
@@ -755,13 +755,13 @@ class HackerOneConnector(BaseConnector):
                         artifact["severity"] = "medium"
                         artifact["cef"] = attachment
                         artifacts.append(artifact)
-                except:
+                except BaseException:
                     pass
                 try:
                     url_artifacts = self._extract_urls(report["vulnerability_information"])
                     for artifact in url_artifacts:
                         artifacts.append(artifact)
-                except:
+                except BaseException:
                     pass
                 if not existing_container:
                     container["artifacts"] = artifacts

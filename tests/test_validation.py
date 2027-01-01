@@ -24,7 +24,7 @@ class ValidateReportIdTest(unittest.TestCase):
     def test_accepts_positive_decimal_ids(self):
         for value, expected in ((1, "1"), ("42", "42"), (987654321, "987654321")):
             with self.subTest(value=value):
-                self.assertEqual(validate_report_id(value), expected)
+                assert validate_report_id(value) == expected
 
     def test_rejects_non_decimal_values(self):
         invalid_values = (
@@ -61,7 +61,7 @@ class ReportActionValidationTest(unittest.TestCase):
             {"report_id": "../1", "tracking_id": "CASE-1"}, action_result
         )
 
-        self.assertEqual(status, phantom.APP_ERROR)
+        assert status == phantom.APP_ERROR
         action_result.set_status.assert_called_once_with(
             phantom.APP_ERROR, "Exception occurred while updating tracking id"
         )
@@ -74,7 +74,7 @@ class ReportActionValidationTest(unittest.TestCase):
 
         status = self.connector._unassign_report({"report_id": "1/2"}, action_result)
 
-        self.assertEqual(status, phantom.APP_ERROR)
+        assert status == phantom.APP_ERROR
         action_result.set_status.assert_called_once_with(
             phantom.APP_ERROR, "Exception occurred while updating tracking id"
         )
